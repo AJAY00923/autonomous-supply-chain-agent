@@ -1,0 +1,4 @@
+warehouse_id,capacity_units,operational_budget
+WH-CHI,45000,250000.0
+WH-DAL,40000,220000.0
+WH-ATL,35000,200000.0
