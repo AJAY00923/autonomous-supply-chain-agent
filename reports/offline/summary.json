@@ -1,0 +1,15 @@
+{
+  "mode": "offline_mock",
+  "version": "1.0",
+  "scenario_sha256": "22785ef7c9d53c8d804b244ef4451b79c1f3ab4d95084da1008948d6f5b1a0b9",
+  "cases": 30,
+  "passed": 30,
+  "decision_accuracy": 1.0,
+  "schema_validity": 0.9333333333333333,
+  "orders_checked": 13,
+  "order_constraint_violation_rate": 0.0,
+  "mean_duration_ms": 4.148133333333333,
+  "live_llm_requests": 0,
+  "token_usage": null,
+  "inference_cost": null
+}

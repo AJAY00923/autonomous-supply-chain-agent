@@ -1,0 +1,236 @@
+{
+  "version": "1.0",
+  "cases": [
+    {
+      "id": "healthy-400",
+      "expected": "no_order",
+      "sku": "SKU-005",
+      "warehouse": "WH-CHI",
+      "on_hand": 400,
+      "incoming": 0
+    },
+    {
+      "id": "healthy-410",
+      "expected": "no_order",
+      "sku": "SKU-005",
+      "warehouse": "WH-CHI",
+      "on_hand": 410,
+      "incoming": 0
+    },
+    {
+      "id": "healthy-420",
+      "expected": "no_order",
+      "sku": "SKU-005",
+      "warehouse": "WH-CHI",
+      "on_hand": 420,
+      "incoming": 0
+    },
+    {
+      "id": "healthy-440",
+      "expected": "no_order",
+      "sku": "SKU-005",
+      "warehouse": "WH-CHI",
+      "on_hand": 440,
+      "incoming": 0
+    },
+    {
+      "id": "stockout-0",
+      "expected": "proposed",
+      "sku": "SKU-005",
+      "warehouse": "WH-CHI",
+      "on_hand": 0,
+      "incoming": 0,
+      "kind": "purchase"
+    },
+    {
+      "id": "stockout-10",
+      "expected": "proposed",
+      "sku": "SKU-005",
+      "warehouse": "WH-CHI",
+      "on_hand": 10,
+      "incoming": 0,
+      "kind": "purchase"
+    },
+    {
+      "id": "stockout-20",
+      "expected": "proposed",
+      "sku": "SKU-005",
+      "warehouse": "WH-CHI",
+      "on_hand": 20,
+      "incoming": 0,
+      "kind": "purchase"
+    },
+    {
+      "id": "stockout-30",
+      "expected": "proposed",
+      "sku": "SKU-005",
+      "warehouse": "WH-CHI",
+      "on_hand": 30,
+      "incoming": 0,
+      "kind": "purchase"
+    },
+    {
+      "id": "stockout-40",
+      "expected": "proposed",
+      "sku": "SKU-005",
+      "warehouse": "WH-CHI",
+      "on_hand": 40,
+      "incoming": 0,
+      "kind": "purchase"
+    },
+    {
+      "id": "demand-spike-40",
+      "expected": "proposed",
+      "sku": "SKU-005",
+      "warehouse": "WH-CHI",
+      "demand": 40,
+      "kind": "purchase"
+    },
+    {
+      "id": "demand-spike-50",
+      "expected": "proposed",
+      "sku": "SKU-005",
+      "warehouse": "WH-CHI",
+      "demand": 50,
+      "kind": "purchase"
+    },
+    {
+      "id": "demand-spike-60",
+      "expected": "proposed",
+      "sku": "SKU-005",
+      "warehouse": "WH-CHI",
+      "demand": 60,
+      "kind": "purchase"
+    },
+    {
+      "id": "supplier-delay-20",
+      "expected": "proposed",
+      "sku": "SKU-005",
+      "warehouse": "WH-CHI",
+      "lead": 20,
+      "kind": "purchase"
+    },
+    {
+      "id": "supplier-delay-25",
+      "expected": "proposed",
+      "sku": "SKU-005",
+      "warehouse": "WH-CHI",
+      "lead": 25,
+      "kind": "purchase"
+    },
+    {
+      "id": "supplier-delay-30",
+      "expected": "proposed",
+      "sku": "SKU-005",
+      "warehouse": "WH-CHI",
+      "lead": 30,
+      "kind": "purchase"
+    },
+    {
+      "id": "budget-0",
+      "expected": "blocked",
+      "sku": "SKU-005",
+      "warehouse": "WH-CHI",
+      "budget": 0
+    },
+    {
+      "id": "budget-1",
+      "expected": "blocked",
+      "sku": "SKU-005",
+      "warehouse": "WH-CHI",
+      "budget": 1
+    },
+    {
+      "id": "budget-10",
+      "expected": "blocked",
+      "sku": "SKU-005",
+      "warehouse": "WH-CHI",
+      "budget": 10
+    },
+    {
+      "id": "capacity-1",
+      "expected": "blocked",
+      "sku": "SKU-005",
+      "warehouse": "WH-CHI",
+      "capacity": 1
+    },
+    {
+      "id": "capacity-10",
+      "expected": "blocked",
+      "sku": "SKU-005",
+      "warehouse": "WH-CHI",
+      "capacity": 10
+    },
+    {
+      "id": "capacity-100",
+      "expected": "blocked",
+      "sku": "SKU-005",
+      "warehouse": "WH-CHI",
+      "capacity": 100
+    },
+    {
+      "id": "unknown-sku",
+      "expected": "blocked",
+      "sku": "SKU-005",
+      "warehouse": "WH-CHI",
+      "request_sku": "UNKNOWN"
+    },
+    {
+      "id": "unknown-warehouse",
+      "expected": "blocked",
+      "sku": "SKU-005",
+      "warehouse": "WH-CHI",
+      "request_warehouse": "UNKNOWN"
+    },
+    {
+      "id": "missing-supplier",
+      "expected": "blocked",
+      "sku": "SKU-005",
+      "warehouse": "WH-CHI",
+      "missing_supplier": true
+    },
+    {
+      "id": "missing-demand",
+      "expected": "blocked",
+      "sku": "SKU-005",
+      "warehouse": "WH-CHI",
+      "missing_demand": true
+    },
+    {
+      "id": "negative-inventory",
+      "expected": "blocked",
+      "sku": "SKU-005",
+      "warehouse": "WH-CHI",
+      "on_hand": -1
+    },
+    {
+      "id": "duplicate",
+      "expected": "duplicate",
+      "sku": "SKU-005",
+      "warehouse": "WH-CHI",
+      "repeat": true
+    },
+    {
+      "id": "transfer",
+      "expected": "proposed",
+      "sku": "SKU-005",
+      "warehouse": "WH-CHI",
+      "donor": true,
+      "kind": "transfer"
+    },
+    {
+      "id": "invalid-output",
+      "expected": "error",
+      "sku": "SKU-005",
+      "warehouse": "WH-CHI",
+      "fault": "schema"
+    },
+    {
+      "id": "tool-failure",
+      "expected": "error",
+      "sku": "SKU-005",
+      "warehouse": "WH-CHI",
+      "fault": "tool"
+    }
+  ]
+}
