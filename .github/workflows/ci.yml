@@ -1,0 +1,39 @@
+name: Offline regression and container smoke tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Install Python and locked dependencies
+        run: |
+          uv python install 3.12
+          uv sync --locked --python 3.12 --extra dev --no-editable
+      - name: Verify installed package outside source tree
+        run: .venv/bin/python -I -c 'import supply_chain_agent; print(supply_chain_agent.__file__)'
+      - name: Run tests
+        run: uv run --no-sync python -m pytest -v
+      - name: Run offline regression benchmark
+        run: uv run --no-sync python -m supply_chain_agent.evaluation.runner --output /tmp/supply-chain-evaluation
+      - uses: actions/upload-artifact@v4
+        with:
+          name: offline-evaluation
+          path: /tmp/supply-chain-evaluation/
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t supply-chain-agent:ci .
+      - name: Verify container HTTP workflow
+        run: |
+          docker run -d --name supply-chain-ci -p 127.0.0.1:8000:8000 supply-chain-agent:ci
+          trap 'docker logs supply-chain-ci; docker rm -f supply-chain-ci' EXIT
+          curl --fail --retry 20 --retry-connrefused --retry-delay 2 http://127.0.0.1:8000/health
+          python scripts/smoke_api.py
